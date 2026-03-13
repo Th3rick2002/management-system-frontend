@@ -70,6 +70,7 @@ export function TableProductsSection({ data, update, deleteById }: TableProducts
                 {isUpdateOpen && selectedProduct && (
                     <UpdateProductForm
                         product={selectedProduct}
+                        onClose={() => setUpdateOpen(false)}
                         onSubmit={async (data) => {
                             await update(selectedProduct.id, data)
                             setUpdateOpen(false)
@@ -88,7 +89,7 @@ export function TableProductsSection({ data, update, deleteById }: TableProducts
                         ¿Seguro que quieres eliminar el producto
                         <strong> {selectedProduct?.name}</strong>?
                     </p>
-                    <div className="flex justify-end gap-2">
+                    <div className="modal-action gap-2">
                         <button
                             className="btn"
                             onClick={() => setDeleteOpen(false)}

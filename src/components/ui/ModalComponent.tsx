@@ -7,7 +7,7 @@ interface ModalProps {
     children: ReactNode;
 }
 
-export function ModalComponent({ title, isOpen, onClose, children }: ModalProps) {
+export function ModalComponent({ title, isOpen, children }: ModalProps) {
 
     const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -21,23 +21,10 @@ export function ModalComponent({ title, isOpen, onClose, children }: ModalProps)
 
     return (
         <dialog ref={dialogRef} className="modal">
-
             <div className="modal-box">
-
-                <h3 className="font-bold text-lg">{title}</h3>
-
-                <div className="py-4">
-                    {children}
-                </div>
-
-                <div className="modal-action">
-                    <button className="btn" onClick={onClose}>
-                        Cerrar
-                    </button>
-                </div>
-
+                <h3 className="font-bold text-lg mb-4">{title}</h3>
+                {children}
             </div>
-
         </dialog>
     );
 }

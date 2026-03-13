@@ -3,9 +3,10 @@ import type {CreateProviderDto} from "../../interface/provider.interface.ts";
 
 interface CreateProviderFormProps {
     onSubmit: (data: CreateProviderDto) => void;
+    onClose: () => void;
 }
 
-export function CreateProviderForm({ onSubmit }: CreateProviderFormProps) {
+export function CreateProviderForm({ onSubmit, onClose }: CreateProviderFormProps) {
 
     const [form, setForm] = useState<CreateProviderDto>({
         name: "",
@@ -33,7 +34,6 @@ export function CreateProviderForm({ onSubmit }: CreateProviderFormProps) {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
-
             <div className="form-control">
                 <label className="label">Nombre</label>
                 <input
@@ -89,12 +89,14 @@ export function CreateProviderForm({ onSubmit }: CreateProviderFormProps) {
                 />
             </div>
 
-            <div className="modal-action">
+            <div className="modal-action gap-2">
+                <button type="button" className="btn" onClick={onClose}>
+                    Cerrar
+                </button>
                 <button type="submit" className="btn btn-primary">
                     Crear proveedor
                 </button>
             </div>
-
         </form>
     );
 }

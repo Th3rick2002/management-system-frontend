@@ -4,9 +4,10 @@ import type {Provider} from "../../interface/provider.interface";
 interface UpdateProviderFormProps {
     provider: Provider;
     onSubmit: (data: Provider) => void;
+    onClose: () => void;
 }
 
-export function UpdateProviderForm({ provider, onSubmit }: UpdateProviderFormProps) {
+export function UpdateProviderForm({ provider, onSubmit, onClose }: UpdateProviderFormProps) {
 
     const [form, setForm] = useState(provider);
 
@@ -86,7 +87,10 @@ export function UpdateProviderForm({ provider, onSubmit }: UpdateProviderFormPro
                 />
             </div>
 
-            <div className="modal-action">
+            <div className="modal-action gap-2">
+                <button type="button" className="btn" onClick={onClose}>
+                    Cerrar
+                </button>
                 <button type="submit" className="btn btn-primary">
                     Actualizar proveedor
                 </button>

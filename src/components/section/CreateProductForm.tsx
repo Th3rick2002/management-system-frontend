@@ -1,12 +1,26 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import type { CreateProductDto } from "../../interface/product.interface.ts";
 import { UseProviders } from "../../hooks/UseProviders.ts";
 
 interface CreateProductFormProps {
     onSubmit: (data: CreateProductDto) => void;
+    onClose: () => void;
 }
 
-export function CreateProductForm({ onSubmit }: CreateProductFormProps) {
+const CATEGORIES = [
+    "Electrónica", 
+    "Hogar", 
+    "Ropa", 
+    "Alimentos", 
+    "Deportes", 
+    "Salud", 
+    "Juguetes", 
+    "Automotriz", 
+    "Libros", 
+    "Otros"
+];
+
+export function CreateProductForm({ onSubmit, onClose }: CreateProductFormProps) {
     const { providers } = UseProviders();
 
     const [form, setForm] = useState<CreateProductDto>({
@@ -77,13 +91,18 @@ export function CreateProductForm({ onSubmit }: CreateProductFormProps) {
 
                 <div className="form-control">
                     <label className="label">Categoría</label>
-                    <input
+                    <select
                         name="category"
                         value={form.category}
                         onChange={handleChange}
-                        className="input input-bordered w-full"
+                        className="select select-bordered w-full"
                         required
-                    />
+                    >
+                        <option value="" disabled>Seleccione categoría</option>
+                        {CATEGORIES.map(cat => (
+                            <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                    </select>
                 </div>
 
                 <div className="form-control">
@@ -161,7 +180,10 @@ export function CreateProductForm({ onSubmit }: CreateProductFormProps) {
                 />
             </div>
 
-            <div className="modal-action">
+            <div className="modal-action gap-2">
+                <button type="button" className="btn" onClick={onClose}>
+                    Cerrar
+                </button>
                 <button type="submit" className="btn btn-primary">
                     Crear producto
                 </button>

@@ -53,6 +53,7 @@ export function ProductLayout() {
                 onClose={() => setCreateOpen(false)}
             >
                 <CreateProductForm
+                    onClose={() => setCreateOpen(false)}
                     onSubmit={ async (data) => {
                         await create(data);
                         setCreateOpen(false);

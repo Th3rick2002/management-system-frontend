@@ -54,6 +54,7 @@ export function ProviderLayout() {
                 onClose={() => setCreateOpen(false)}
             >
                 <CreateProviderForm
+                    onClose={() => setCreateOpen(false)}
                     onSubmit={ async (data) => {
                         await create(data);
                         setCreateOpen(false);

@@ -5,9 +5,23 @@ import { UseProviders } from "../../hooks/UseProviders.ts";
 interface UpdateProductFormProps {
     product: Product;
     onSubmit: (data: CreateProductDto) => void;
+    onClose: () => void;
 }
 
-export function UpdateProductForm({ product, onSubmit }: UpdateProductFormProps) {
+const CATEGORIES = [
+    "Electrónica", 
+    "Hogar", 
+    "Ropa", 
+    "Alimentos", 
+    "Deportes", 
+    "Salud", 
+    "Juguetes", 
+    "Automotriz", 
+    "Libros", 
+    "Otros"
+];
+
+export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductFormProps) {
     const { providers } = UseProviders();
 
     const [form, setForm] = useState<CreateProductDto>({
@@ -78,13 +92,17 @@ export function UpdateProductForm({ product, onSubmit }: UpdateProductFormProps)
 
                 <div className="form-control">
                     <label className="label">Categoría</label>
-                    <input
+                    <select
                         name="category"
                         value={form.category}
                         onChange={handleChange}
-                        className="input input-bordered w-full"
+                        className="select select-bordered w-full"
                         required
-                    />
+                    >
+                        {CATEGORIES.map(cat => (
+                            <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                    </select>
                 </div>
 
                 <div className="form-control">
@@ -134,7 +152,6 @@ export function UpdateProductForm({ product, onSubmit }: UpdateProductFormProps)
                         className="select select-bordered w-full"
                         required
                     >
-                        <option value="" disabled>Seleccione un proveedor</option>
                         {providers.map(p => (
                             <option key={p.id} value={p.id}>{p.name}</option>
                         ))}
@@ -162,7 +179,10 @@ export function UpdateProductForm({ product, onSubmit }: UpdateProductFormProps)
                 />
             </div>
 
-            <div className="modal-action">
+            <div className="modal-action gap-2">
+                <button type="button" className="btn" onClick={onClose}>
+                    Cerrar
+                </button>
                 <button type="submit" className="btn btn-primary">
                     Actualizar producto
                 </button>
