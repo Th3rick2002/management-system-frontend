@@ -57,7 +57,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
         <form onSubmit={handleSubmit} className="space-y-4 max-h-[70vh] overflow-y-auto px-1">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="form-control">
-                    <label className="label">SKU</label>
+                    <label className="label font-semibold">SKU</label>
                     <input
                         name="sku"
                         value={form.sku}
@@ -68,7 +68,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Nombre</label>
+                    <label className="label font-semibold">Nombre</label>
                     <input
                         name="name"
                         value={form.name}
@@ -79,7 +79,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Cantidad en Stock</label>
+                    <label className="label font-semibold">Cantidad en Stock</label>
                     <input
                         type="number"
                         name="stockQuantity"
@@ -91,7 +91,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Categoría</label>
+                    <label className="label font-semibold">Categoría</label>
                     <select
                         name="category"
                         value={form.category}
@@ -106,7 +106,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Precio</label>
+                    <label className="label font-semibold">Precio</label>
                     <input
                         type="number"
                         step="0.01"
@@ -119,7 +119,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Peso</label>
+                    <label className="label font-semibold">Peso (kg)</label>
                     <input
                         type="number"
                         step="0.1"
@@ -132,7 +132,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Dimensiones</label>
+                    <label className="label font-semibold">Dimensiones</label>
                     <input
                         name="dimensions"
                         placeholder="e.g. 55x40x12 cm"
@@ -144,7 +144,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
                 </div>
 
                 <div className="form-control">
-                    <label className="label">Proveedor</label>
+                    <label className="label font-semibold">Proveedor</label>
                     <select
                         name="providerId"
                         value={form.providerId}
@@ -160,7 +160,7 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
             </div>
 
             <div className="form-control">
-                <label className="label">URL de Imagen</label>
+                <label className="label font-semibold">URL de Imagen</label>
                 <input
                     name="imageUrl"
                     value={form.imageUrl}
@@ -170,20 +170,20 @@ export function UpdateProductForm({ product, onSubmit, onClose }: UpdateProductF
             </div>
 
             <div className="form-control">
-                <label className="label">Descripción</label>
+                <label className="label font-semibold">Descripción</label>
                 <textarea
                     name="description"
                     value={form.description}
                     onChange={handleChange}
-                    className="textarea textarea-bordered w-full"
+                    className="textarea textarea-bordered w-full h-24"
                 />
             </div>
 
-            <div className="modal-action gap-2">
-                <button type="button" className="btn" onClick={onClose}>
+            <div className="modal-action gap-2 pb-2">
+                <button type="button" className="btn btn-ghost" onClick={onClose}>
                     Cerrar
                 </button>
-                <button type="submit" className="btn btn-primary">
+                <button type="submit" className="btn btn-primary flex-1 sm:flex-none">
                     Actualizar producto
                 </button>
             </div>
