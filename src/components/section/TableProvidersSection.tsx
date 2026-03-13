@@ -87,6 +87,7 @@ export function TableProvidersSection(dataProvider: TableProvidersProps) {
                 {isUpdateOpen && selectedProvider && (
                     <UpdateProviderForm
                         provider={selectedProvider}
+                        onClose={() => setUpdateOpen(false)}
                         onSubmit={async (data) => {
                             await dataProvider.update(selectedProvider.id, data)
                             setUpdateOpen(false)
@@ -105,7 +106,7 @@ export function TableProvidersSection(dataProvider: TableProvidersProps) {
                         ¿Seguro que quieres eliminar el proveedor
                         <strong> {selectedProvider?.name}</strong>?
                     </p>
-                    <div className="flex justify-end gap-2">
+                    <div className="modal-action gap-2">
                         <button
                             className="btn"
                             onClick={() => setDeleteOpen(false)}

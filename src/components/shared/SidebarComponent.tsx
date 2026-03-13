@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 
 export function SidebarComponent() {
     return (
-        <aside className="w-64 bg-base-200 min-h-screen shadow-xl">
+        <aside className="w-64 bg-base-200 h-full shadow-xl">
             <div className="p-4 border-b border-base-300">
                 <h2 className="text-xl font-bold flex items-center gap-2">
                     <span className="text-primary">📦</span> System Management
@@ -11,28 +11,32 @@ export function SidebarComponent() {
             <nav className="p-4">
                 <ul className="menu menu-md w-full p-0 gap-2">
                     <li>
-                        <NavLink 
-                            to="/provider" 
-                            className={({ isActive }) => 
-                                `flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                                    isActive ? 'bg-primary text-primary-content font-bold' : 'hover:bg-base-300'
-                                }`
-                            }
-                        >
-                            <span className="text-lg">🏢</span> Proveedores
-                        </NavLink>
+                        <label htmlFor="main-drawer" className="p-0">
+                            <NavLink 
+                                to="/provider" 
+                                className={({ isActive }) => 
+                                    `flex items-center gap-3 p-3 rounded-lg transition-colors w-full ${
+                                        isActive ? 'bg-primary text-primary-content font-bold' : 'hover:bg-base-300'
+                                    }`
+                                }
+                            >
+                                <span className="text-lg">🏢</span> Proveedores
+                            </NavLink>
+                        </label>
                     </li>
                     <li>
-                        <NavLink 
-                            to="/product" 
-                            className={({ isActive }) => 
-                                `flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                                    isActive ? 'bg-primary text-primary-content font-bold' : 'hover:bg-base-300'
-                                }`
-                            }
-                        >
-                            <span className="text-lg">🛍️</span> Productos
-                        </NavLink>
+                        <label htmlFor="main-drawer" className="p-0">
+                            <NavLink 
+                                to="/product" 
+                                className={({ isActive }) => 
+                                    `flex items-center gap-3 p-3 rounded-lg transition-colors w-full ${
+                                        isActive ? 'bg-primary text-primary-content font-bold' : 'hover:bg-base-300'
+                                    }`
+                                }
+                            >
+                                <span className="text-lg">🛍️</span> Productos
+                            </NavLink>
+                        </label>
                     </li>
                 </ul>
             </nav>
