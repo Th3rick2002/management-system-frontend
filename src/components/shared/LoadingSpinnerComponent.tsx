@@ -1,0 +1,1 @@
+export const LoadingSpinnerComponent = () => <span className="loading loading-spinner text-info"></span>;

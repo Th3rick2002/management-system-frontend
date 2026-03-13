@@ -1,0 +1,1586 @@
+{
+  "info": {
+    "_postman_id": "9e1b22b5-2db1-4f83-911a-3ed3233454b7",
+    "name": "API documentation management system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34630516",
+    "_collection_link": "https://go.postman.co/collection/34630516-9e1b22b5-2db1-4f83-911a-3ed3233454b7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Provider",
+      "item": [
+        {
+          "name": "Get All Provider",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/providers",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "providers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get all provider",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/v1/providers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "providers"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"timestamp\": \"2026-03-08T02:05:33.355437074\",\n    \"status\": 200,\n    \"message\": \"OK\",\n    \"data\": [\n        {\n            \"id\": \"fdc4aa14-1799-4c66-82b7-07ab7cafdfa8\",\n            \"name\": \"Distribuidora Central S.A.\",\n            \"address\": \"Calle Falsa 123, Edificio Global\",\n            \"phone\": \"+503 2222-3333\",\n            \"email\": \"contacto@distribuidora.com\",\n            \"status\": \"ACTIVE\",\n            \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n            \"createdAt\": \"2026-03-07T00:37:20.834548\",\n            \"updatedAt\": \"2026-03-07T00:37:20.834548\"\n        },\n        {\n            \"id\": \"e0000485-0412-4b23-8a69-12cb83f6a153\",\n            \"name\": \"Logística y Envíos S.A.\",\n            \"address\": \"Santa Elena, Antiguo Cuscatlán\",\n            \"phone\": \"+503 2500-9876\",\n            \"email\": \"contactoadmin@logistica.com.sv\",\n            \"status\": \"ACTIVE\",\n            \"description\": \"Servicios de transporte de mercadería y logística a nivel nacional.\",\n            \"createdAt\": \"2026-03-07T00:42:08.773051\",\n            \"updatedAt\": \"2026-03-07T10:02:53.04642\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Provider By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/providers/:id",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "providers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "fdc4aa14-1799-4c66-82b7-07ab7cafdfa8"
+                }
+              ]
+            },
+            "description": "## Get Provider by GUID\n\nThis endpoint retrieves information about a specific provider using their unique identifier (GUID).\n\n### Request\n\n- **Method**: GET\n    \n- **URL**: `http://localhost:8080/api/v1/providers/{{$guid}}`\n    \n- **Path Parameter**:\n    \n    - `guid` (string): The unique identifier for the provider. This parameter is required to specify which provider's information you wish to retrieve.\n        \n\n### Response\n\nThe response will return a JSON object with the following structure:\n\n- **status** (integer): Indicates the status of the request. A value of `0` typically means that the provider was not found.\n    \n- **message** (string): A message providing additional context about the request status. This may be empty if there are no specific messages.\n    \n- **timestamp** (integer): A timestamp indicating when the response was generated.\n    \n\n#### Example Response\n\n``` json\n{\n  \"status\": 0,\n  \"message\": \"\",\n  \"timestamp\": 0\n}\n\n ```\n\n### Error Handling\n\nIf the provider with the specified GUID does not exist, the endpoint will return a `404 Not Found` status, indicating that the requested resource could not be located."
+          },
+          "response": [
+            {
+              "name": "Provider not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": []
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"status\": 404,\n    \"message\": \"Provider not found\",\n    \"timestamp\": 1772957248261\n}"
+            },
+            {
+              "name": "Get provider by id",
+              "originalRequest": {
+                "method": "GET",
+                "header": []
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"timestamp\": \"2026-03-08T02:10:46.390186733\",\n    \"status\": 200,\n    \"message\": \"OK\",\n    \"data\": {\n        \"id\": \"fdc4aa14-1799-4c66-82b7-07ab7cafdfa8\",\n        \"name\": \"Distribuidora Central S.A.\",\n        \"address\": \"Calle Falsa 123, Edificio Global\",\n        \"phone\": \"+503 2222-3333\",\n        \"email\": \"contacto@distribuidora.com\",\n        \"status\": \"ACTIVE\",\n        \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n        \"createdAt\": \"2026-03-07T00:37:20.834548\",\n        \"updatedAt\": \"2026-03-07T00:37:20.834548\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Provider",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\":\"Siman El Salvador\",\n    \"address\":\"San Salvador\",\n    \"phone\":\"0000-0000\",\n    \"email\":\"siman@si.com\",\n    \"description\":\"Almacenes Siman de El Salvador\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/providers",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "providers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Provider",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"TechSolutions El Salvador\",\n  \"address\": \"Colonia Escalón, San Salvador\",\n  \"phone\": \"+503 2211-4455\",\n  \"email\": \"ventas@techsolutions.sv\",\n  \"description\": \"Mayorista de equipos de computación, servidores y accesorios de red.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"timestamp\": \"2026-03-08T02:27:11.368151109\",\n    \"status\": 201,\n    \"message\": \"Created\",\n    \"data\": {\n        \"id\": \"bed24bf2-b4c4-4d70-87c3-3784d0d7aa71\",\n        \"name\": \"TechSolutions El Salvador\",\n        \"address\": \"Colonia Escalón, San Salvador\",\n        \"phone\": \"+503 2211-4455\",\n        \"email\": \"ventas@techsolutions.sv\",\n        \"status\": \"ACTIVE\",\n        \"description\": \"Mayorista de equipos de computación, servidores y accesorios de red.\",\n        \"createdAt\": \"2026-03-08T02:27:11.275154139\",\n        \"updatedAt\": \"2026-03-08T02:27:11.275154139\"\n    }\n}"
+            },
+            {
+              "name": "Conflit",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"TechSolutions El Salvador\",\n  \"address\": \"Colonia Escalón, San Salvador\",\n  \"phone\": \"+503 2211-4455\",\n  \"email\": \"ventas@techsolutions.sv\",\n  \"description\": \"Mayorista de equipos de computación, servidores y accesorios de red.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"status\": 409,\n    \"message\": \"Provider already exists with this email: ventas@techsolutions.sv\",\n    \"timestamp\": 1772958470989\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Provider",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Distribuidora Central S.A.\",\n    \"address\": \"Calle Falsa 123, Edificio Global\",\n    \"phone\": \"+503 2222-3333\",\n    \"email\": \"contacto@distribuidora.com\",\n    \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/providers/:id",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "providers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ac144e74-4ad0-45ee-b3d2-fa485d2695ec"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Provider",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Distribuidora Central S.A.\",\n    \"address\": \"Calle Falsa 123, Edificio Global\",\n    \"phone\": \"+503 2222-3333\",\n    \"email\": \"contacto@distribuidora.com\",\n    \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "fdc4aa14-1799-4c66-82b7-07ab7cafdfa8"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"timestamp\": \"2026-03-08T02:34:23.133576028\",\n    \"status\": 200,\n    \"message\": \"OK\",\n    \"data\": {\n        \"id\": \"fdc4aa14-1799-4c66-82b7-07ab7cafdfa8\",\n        \"name\": \"Distribuidora Central S.A.\",\n        \"address\": \"Calle Falsa 123, Edificio Global\",\n        \"phone\": \"+503 2222-3333\",\n        \"email\": \"contacto@distribuidora.com\",\n        \"status\": \"ACTIVE\",\n        \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n        \"createdAt\": \"2026-03-07T00:37:20.834548\",\n        \"updatedAt\": \"2026-03-07T00:37:20.834548\"\n    }\n}"
+            },
+            {
+              "name": "Conflict",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Distribuidora Central S.A.\",\n    \"address\": \"Calle Falsa 123, Edificio Global\",\n    \"phone\": \"+503 2222-3333\",\n    \"email\": \"contacto@distribuidora.com\",\n    \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "fdc4aa14-1799-4c66-82b7-07ab7cafdfa8"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"status\": 409,\n    \"message\": \"Provider already exists with this email: contactoadmin@logistica.com.sv\",\n    \"timestamp\": 1772958936290\n}"
+            },
+            {
+              "name": "Not id in parameters",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Distribuidora Central S.A.\",\n    \"address\": \"Calle Falsa 123, Edificio Global\",\n    \"phone\": \"+503 2222-3333\",\n    \"email\": \"contacto@distribuidora.com\",\n    \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "fdc4aa14-1799-4c66-82b7-07ab7cafdfa8"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"type\": \"about:blank\",\n    \"title\": \"Bad Request\",\n    \"status\": 400,\n    \"detail\": \"Failed to convert 'id' with value: ':id'\",\n    \"instance\": \"/api/v1/providers/:id\"\n}"
+            },
+            {
+              "name": "Update Provider",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Distribuidora Central S.A.\",\n    \"address\": \"Calle Falsa 123, Edificio Global\",\n    \"phone\": \"+503 2222-3333\",\n    \"email\": \"contacto@distribuidora.com\",\n    \"description\": \"Proveedor principal de suministros de oficina y papelería técnica.\",\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "fdc4aa14-1799-4c66-82b7-07ab7cafdfa8"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "{\n    \"status\": 404,\n    \"message\": \"Provider not found\",\n    \"timestamp\": 1772959055331\n}"
+            }
+          ]
+        },
+        {
+          "name": "Togle status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\":\"Siman El Salvador\",\n    \"address\":\"San Salvador\",\n    \"phone\":\"0000-0000\",\n    \"email\":\"siman@si.com\",\n    \"description\":\"Almacenes Siman de El Salvador\"\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/providers/:id/toggle-status",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "providers",
+                ":id",
+                "toggle-status"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Togle status",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\":\"Siman El Salvador\",\n    \"address\":\"San Salvador\",\n    \"phone\":\"0000-0000\",\n    \"email\":\"siman@si.com\",\n    \"description\":\"Almacenes Siman de El Salvador\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id/toggle-status",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id",
+                    "toggle-status"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "5aa00032-a887-483b-a553-d24379cab544"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 05:21:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db898d1cf701f85-SAP"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "c72748ae-26f6-4fef"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"timestamp\": \"2026-03-13T05:21:45.370151699\",\n    \"status\": 200,\n    \"message\": \"OK\",\n    \"data\": {\n        \"id\": \"5aa00032-a887-483b-a553-d24379cab544\",\n        \"name\": \"Siman El Salvador\",\n        \"address\": \"San Salvador\",\n        \"phone\": \"0000-0000\",\n        \"email\": \"siman@si.com\",\n        \"status\": \"INACTIVE\",\n        \"description\": \"Almacenes Siman de El Salvador\",\n        \"createdAt\": \"2026-03-13T05:21:02.26814\",\n        \"updatedAt\": \"2026-03-13T05:21:45.344380009\"\n    }\n}"
+            },
+            {
+              "name": "Not Found",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\":\"Siman El Salvador\",\n    \"address\":\"San Salvador\",\n    \"phone\":\"0000-0000\",\n    \"email\":\"siman@si.com\",\n    \"description\":\"Almacenes Siman de El Salvador\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id/toggle-status",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id",
+                    "toggle-status"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "5aa00032-a887-483b-a553-d24379cab546"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 05:22:08 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db8995fd9ae1f85-SAP"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "fc48a253-7fff-497a"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": 404,\n    \"message\": \"Provider not found\",\n    \"timestamp\": 1773379328074\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Provider",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/providers/:id",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "providers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "fdc4aa14-1799-4c66-82b7-07ab7cafdfa8"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Not found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/providers/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "providers",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"status\": 404,\n    \"message\": \"Provider not found\",\n    \"timestamp\": 1772959125338\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "Get All Product",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"TechSolutions El Salvador\",\n    \"address\": \"Colonia Escalón, San Salvador\",\n    \"phone\": \"+503 2211-4455\",\n    \"email\": \"ventas@techsolutions.sv\",\n    \"description\": \"Mayorista de equipos de computación, servidores y accesorios de red.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/products?name=monitor",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "monitor",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "Electrónica",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "20",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "price",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "asc",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Product",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"TechSolutions El Salvador\",\n    \"address\": \"Colonia Escalón, San Salvador\",\n    \"phone\": \"+503 2211-4455\",\n    \"email\": \"ventas@techsolutions.sv\",\n    \"description\": \"Mayorista de equipos de computación, servidores y accesorios de red.\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseURL}}/products?name=monitor",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "monitor"
+                    },
+                    {
+                      "key": "category",
+                      "value": "Electrónica",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "20",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "price",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 02:54:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db7c1759c730db9-SAP"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "5d8d9ab3-daeb-47f2"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"timestamp\": \"2026-03-13T02:54:44.801735183\",\n    \"status\": 200,\n    \"message\": \"OK\",\n    \"data\": {\n        \"data\": [\n            {\n                \"id\": \"d80ff1cf-e8cf-454e-8193-0a26bfff2c77\",\n                \"sku\": \"PROD-12345-XYZ\",\n                \"name\": \"Monitor Gamer 24p\",\n                \"stockQuantity\": 50,\n                \"category\": \"Electrónica\",\n                \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n                \"weight\": 4.5,\n                \"dimensions\": \"55x40x12 cm\",\n                \"price\": 299.99,\n                \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n                \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\",\n                \"createdAt\": \"2026-03-10T18:38:57.941205\",\n                \"updatedAt\": \"2026-03-10T18:38:57.941205\"\n            },\n            {\n                \"id\": \"3fb0f9df-c3fc-4831-9502-c293af74de68\",\n                \"sku\": \"PROD-12345-XYY\",\n                \"name\": \"Monitor Gamer 24p\",\n                \"stockQuantity\": 50,\n                \"category\": \"Electrónica\",\n                \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n                \"weight\": 4.5,\n                \"dimensions\": \"55x40x12 cm\",\n                \"price\": 299.99,\n                \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n                \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\",\n                \"createdAt\": \"2026-03-12T18:19:19.66181\",\n                \"updatedAt\": \"2026-03-12T18:19:19.66181\"\n            }\n        ],\n        \"pagination\": {\n            \"limit\": 10,\n            \"offset\": 0,\n            \"currentPage\": 1,\n            \"totalItems\": 2,\n            \"totalPages\": 1\n        }\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Product By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/products/:id",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Not Id n parameters",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/products/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"type\": \"about:blank\",\n    \"title\": \"Bad Request\",\n    \"status\": 400,\n    \"detail\": \"Failed to convert 'id' with value: ':id'\",\n    \"instance\": \"/api/v1/products/:id\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-12345-XYY\",\n  \"name\": \"Monitor Gamer 24p\",\n  \"stockQuantity\": 50,\n  \"category\": \"Electrónica\",\n  \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n  \"weight\": 4.5,\n  \"dimensions\": \"55x40x12 cm\",\n  \"price\": 299.99,\n  \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n  \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/products",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Conflict SKU",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sku\": \"PROD-12345-XYZ\",\n  \"name\": \"Monitor Gamer 24p\",\n  \"stockQuantity\": 50,\n  \"category\": \"Electrónica\",\n  \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n  \"weight\": 4.5,\n  \"dimensions\": \"55x40x12 cm\",\n  \"price\": 299.99,\n  \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n  \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/products",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Thu, 12 Mar 2026 18:18:32 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db4cd2f8a03b883-MIA"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "2c5fc2c5-17a5-483f"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": 409,\n    \"message\": \"Product already exists with this SKU: PROD-12345-XYZ\",\n    \"timestamp\": 1773339511964\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-12345-XYY\",\n  \"name\": \"Monitor Gamer 24p\",\n  \"stockQuantity\": 50,\n  \"category\": \"Electrónica\",\n  \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n  \"weight\": 4.5,\n  \"dimensions\": \"55x40x12 cm\",\n  \"price\": 299.99,\n  \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n  \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/products/:id",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "3fb0f9df-c3fc-4831-9502-c293af74de68"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Not Id Parameter",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sku\": \"PROD-12345-XYY\",\n  \"name\": \"Monitor Gamer 24p\",\n  \"stockQuantity\": 50,\n  \"category\": \"Electrónica\",\n  \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n  \"weight\": 4.5,\n  \"dimensions\": \"55x40x12 cm\",\n  \"price\": 299.99,\n  \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n  \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/products/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 02:56:57 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db7c4b339682cdd-SAP"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "3e110ad6-db3e-4916"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"type\": \"about:blank\",\n    \"title\": \"Bad Request\",\n    \"status\": 400,\n    \"detail\": \"Failed to convert 'id' with value: ':id'\",\n    \"instance\": \"/api/v1/products/:id\"\n}"
+            },
+            {
+              "name": "Conflit",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sku\": \"PROD-12345-XYY\",\n  \"name\": \"Monitor Gamer 24p\",\n  \"stockQuantity\": 50,\n  \"category\": \"Electrónica\",\n  \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n  \"weight\": 4.5,\n  \"dimensions\": \"55x40x12 cm\",\n  \"price\": 299.99,\n  \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n  \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/products/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3fb0f9df-c3fc-4831-9502-c293af74de68"
+                    }
+                  ]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 02:57:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db7c588bbef2cdd-SAP"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "e03bd66b-d1a0-4af4"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": 409,\n    \"message\": \"Product already exists with this SKU: PROD-12345-XYY\",\n    \"timestamp\": 1773370651501\n}"
+            },
+            {
+              "name": "Not found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sku\": \"PROD-12345-XYY\",\n  \"name\": \"Monitor Gamer 24p\",\n  \"stockQuantity\": 50,\n  \"category\": \"Electrónica\",\n  \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n  \"weight\": 4.5,\n  \"dimensions\": \"55x40x12 cm\",\n  \"price\": 299.99,\n  \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n  \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/products/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3fb0f9df-c3fc-4831-9502-c293af74de65"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 05:33:44 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db8aa5dca72b643-SAP"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "a95ebb00-e120-4d51"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": 404,\n    \"message\": \"Product not found\",\n    \"timestamp\": 1773380024064\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/products/:id",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "No Id parameter",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/products/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 05:35:14 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db8ac8e79cbb643-SAP"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "bd5f9062-fcae-4130"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"type\": \"about:blank\",\n    \"title\": \"Bad Request\",\n    \"status\": 400,\n    \"detail\": \"Failed to convert 'id' with value: ':id'\",\n    \"instance\": \"/api/v1/products/:id\"\n}"
+            },
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/products/:id",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "products",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3fb0f9df-c3fc-4831-9502-c293af74de68"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Fri, 13 Mar 2026 05:37:03 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "CF-RAY",
+                  "value": "9db8af3e6b68b643-SAP"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "eaabe7e0-5357-443f"
+                },
+                {
+                  "key": "vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "Server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"timestamp\": \"2026-03-13T05:37:03.845365549\",\n    \"status\": 200,\n    \"message\": \"OK\",\n    \"data\": {\n        \"id\": \"3fb0f9df-c3fc-4831-9502-c293af74de68\",\n        \"sku\": \"PROD-12345-XYY\",\n        \"name\": \"Monitor Gamer 24p\",\n        \"stockQuantity\": 50,\n        \"category\": \"Electrónica\",\n        \"imageUrl\": \"https://example.com/images/monitor.jpg\",\n        \"weight\": 4.5,\n        \"dimensions\": \"55x40x12 cm\",\n        \"price\": 299.99,\n        \"description\": \"Monitor de alta resolución con tasa de refresco de 144Hz, ideal para gaming profesional y diseño gráfico.\",\n        \"providerId\": \"61b19634-8e52-417a-93c4-254248927d37\",\n        \"createdAt\": \"2026-03-12T18:19:19.66181\",\n        \"updatedAt\": \"2026-03-12T18:19:19.66181\"\n    }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": ""
+    },
+    {
+      "key": "localURL",
+      "value": ""
+    }
+  ]
+}
