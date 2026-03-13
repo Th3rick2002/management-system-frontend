@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import type {CreateProviderDto, Provider} from "../interface/provider.interface";
-import {getAllProviders, createProvider, updateProvider, deleteProvider} from "../api/services/ProviderService.ts";
+import {getAllProviders, createProvider, updateProvider, deleteProvider, toggleStatusProvider} from "../api/services/ProviderService.ts";
 
 export function UseProviders() {
     const [providers, setProviders] = useState<Provider[]>([])
@@ -51,6 +51,15 @@ export function UseProviders() {
         }
     }
 
+    const toggleStatus = async (id: string) => {
+        try {
+            await toggleStatusProvider(id);
+            await fetchProviders();
+        } catch (error) {
+            throw error;
+        }
+    }
+
     return {
         providers,
         loading,
@@ -58,6 +67,7 @@ export function UseProviders() {
         refresh: fetchProviders,
         create,
         update,
-        deleteById
+        deleteById,
+        toggleStatus
     }
 }
