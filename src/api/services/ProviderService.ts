@@ -45,3 +45,12 @@ export const deleteProvider = async (id: string) => {
         throw error;
     }
 }
+
+export const toggleStatusProvider = async (id: string) => {
+    try {
+        const response = await httpClient.patch(`/providers/${id}/toggle-status`)
+        return response.data
+    } catch (error) {
+        throw error;
+    }
+}

@@ -5,8 +5,9 @@ import {UpdateProviderForm} from "./UpdateProviderComponent.tsx";
 
 interface TableProvidersProps {
     data: Provider[]
-    update: (id: string, data: Provider) => Promise<void>
+    update: (id: string, data: any) => Promise<void>
     deleteById: (id: string) => Promise<void>
+    toggleStatus: (id: string) => Promise<void>
 }
 
 export function TableProvidersSection(dataProvider: TableProvidersProps) {
@@ -34,22 +35,36 @@ export function TableProvidersSection(dataProvider: TableProvidersProps) {
                     {
                         dataProvider.data.map(p => (
                             <tr key={p.id}>
-                                <th>{p.id}</th>
+                                <th>{p.id.substring(0, 8)}...</th>
                                 <td>{p.name}</td>
                                 <td>{p.address}</td>
                                 <td>{p.phone}</td>
                                 <td>{p.email}</td>
-                                <td>{p.status}</td>
+                                <td>
+                                    <div className={`badge ${p.status === 'ACTIVE' ? 'badge-success' : 'badge-error'}`}>
+                                        {p.status}
+                                    </div>
+                                </td>
                                 <td className="flex gap-2">
                                     <button
-                                        className="btn btn-warning"
-                                        onClick={() => setUpdateOpen(true)}
+                                        className="btn btn-warning btn-xs"
+                                        onClick={() => {
+                                            setSelectedProvider(p);
+                                            setUpdateOpen(true);
+                                        }}
                                     >
                                         Editar
                                     </button>
 
                                     <button
-                                        className="btn btn-error"
+                                        className={`btn btn-xs ${p.status === 'ACTIVE' ? 'btn-secondary' : 'btn-accent'}`}
+                                        onClick={() => dataProvider.toggleStatus(p.id)}
+                                    >
+                                        {p.status === 'ACTIVE' ? 'Desactivar' : 'Activar'}
+                                    </button>
+
+                                    <button
+                                        className="btn btn-error btn-xs"
                                         onClick={() => {
                                             setSelectedProvider(p);
                                             setDeleteOpen(true);
@@ -69,11 +84,11 @@ export function TableProvidersSection(dataProvider: TableProvidersProps) {
                 isOpen={isUpdateOpen}
                 onClose={() => setUpdateOpen(false)}
             >
-                {selectedProvider && (
+                {isUpdateOpen && selectedProvider && (
                     <UpdateProviderForm
                         provider={selectedProvider}
                         onSubmit={async (data) => {
-                            await dataProvider.update(data.id, data)
+                            await dataProvider.update(selectedProvider.id, data)
                             setUpdateOpen(false)
                         }}
                     />
